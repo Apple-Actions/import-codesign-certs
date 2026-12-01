@@ -38,7 +38,7 @@
     "@types/node": "~24.19.2",
     "@types/tmp": "~0.2.0",
     "esbuild": "~0.28.2",
-    "eslint": "~10.13.0",
+    "eslint": "~10.15.0",
     "eslint-plugin-github": "~6.1.2",
     "knip": "~6.48.0",
     "prettier": "~3.9.10",
