@@ -9,6 +9,7 @@ import {
 import {writeFileSync} from 'fs'
 import {platform} from 'os'
 import {fileSync} from 'tmp'
+import {generateKeychainPassword} from './keychain-password'
 import {deleteKeychain, installCertIntoTemporaryKeychain} from './security'
 
 async function run(): Promise<void> {
@@ -39,7 +40,7 @@ async function run(): Promise<void> {
 
     if (keychainPassword === '') {
       // generate a keychain password for the temporary keychain
-      keychainPassword = Math.random().toString(36)
+      keychainPassword = generateKeychainPassword()
     }
 
     setOutput('keychain-password', keychainPassword)

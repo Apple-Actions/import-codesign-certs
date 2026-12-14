@@ -20771,6 +20771,12 @@ var import_tmp = __toESM(require_tmp(), 1);
 import { writeFileSync } from "fs";
 import { platform as platform2 } from "os";
 
+// src/keychain-password.ts
+import { randomBytes } from "crypto";
+function generateKeychainPassword() {
+  return randomBytes(24).toString("base64url");
+}
+
 // src/identities.ts
 var IDENTITY_LINE = /^\s*\d+\)\s+([0-9A-F]{40})\s+"(.+)"\s*$/;
 function parseIdentities(text) {
@@ -20915,7 +20921,7 @@ async function run() {
       writeFileSync(p12Filepath, buffer);
     }
     if (keychainPassword === "") {
-      keychainPassword = Math.random().toString(36);
+      keychainPassword = generateKeychainPassword();
     }
     setOutput("keychain-password", keychainPassword);
     setSecret(keychainPassword);
